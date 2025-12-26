@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Support &amp; Maintenance</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" />
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+        }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            overflow: hidden;
+            background-color: #1e1b4b;
+            /* Indigo 950 */
+            color: white;
+            display: flex;
+            flex-direction: column;
+            padding: 50px 80px;
+        }
+
+        /* Background Blobs */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+            opacity: 0.25;
+        }
+
+        .blob-1 {
+            width: 600px;
+            height: 600px;
+            background-color: #4338ca;
+            top: -200px;
+            left: -100px;
+        }
+
+        .blob-2 {
+            width: 500px;
+            height: 500px;
+            background-color: #0ea5e9;
+            bottom: -200px;
+            right: -100px;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 30px;
+            align-items: stretch;
+        }
+
+        /* Left Column: Included Support (Hypercare) */
+        .hypercare-card {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(96, 165, 250, 0.3);
+            border-radius: 24px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.3);
+        }
+
+        .hypercare-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background-color: #60a5fa;
+            /* Blue 400 */
+        }
+
+        .icon-badge {
+            width: 72px;
+            height: 72px;
+            background-color: rgba(59, 130, 246, 0.2);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #60a5fa;
+            margin-bottom: 24px;
+            border: 1px solid rgba(96, 165, 250, 0.2);
+        }
+
+        .card-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: white;
+        }
+
+        .price-badge {
+            display: inline-flex;
+            align-items: center;
+            background-color: rgba(16, 185, 129, 0.2);
+            color: #34d399;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            width: fit-content;
+        }
+
+        .feature-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .feature-row {
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .check-icon {
+            color: #60a5fa;
+            margin-right: 16px;
+            margin-top: 4px;
+            font-size: 1.1rem;
+        }
+
+        .feature-text {
+            color: #e2e8f0;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        /* Right Column: Exclusions */
+        .exclusion-section {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-left: 20px;
+        }
+
+        .exclusion-header {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #cbd5e1;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+        }
+
+        .exclusion-header::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background-color: #f59e0b;
+            /* Amber 500 */
+            margin-right: 12px;
+            border-radius: 2px;
+        }
+
+        .cost-card {
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            transition: transform 0.2s ease;
+        }
+
+        .cost-card:hover {
+            transform: translateX(5px);
+            background: rgba(30, 41, 59, 0.6);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .cost-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        /* Icon variants */
+        .icon-cloud {
+            background-color: rgba(245, 158, 11, 0.15);
+            color: #fbbf24;
+        }
+
+        .icon-api {
+            background-color: rgba(236, 72, 153, 0.15);
+            color: #f472b6;
+        }
+
+        .icon-store {
+            background-color: rgba(168, 85, 247, 0.15);
+            color: #c084fc;
+        }
+
+        .cost-details {
+            flex: 1;
+        }
+
+        .cost-title {
+            font-weight: 600;
+            color: white;
+            margin-bottom: 4px;
+            font-size: 1rem;
+        }
+
+        .cost-desc {
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+
+        .cost-price {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: #cbd5e1;
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 4px 8px;
+            border-radius: 4px;
+            margin-top: 6px;
+            display: inline-block;
+        }
+
+        .info-note {
+            margin-top: auto;
+            font-size: 0.8rem;
+            color: #64748b;
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+    <link rel="prev" href="8-Milestone-Based.html">
+    <link rel="next" href="10-thank-you.html">
+</head>
+
+<body>
+    <div class="slide-container">
+        <!-- Background Elements -->
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <!-- Header -->
+        <div class="relative z-10">
+            <div class="flex items-center space-x-3 mb-2">
+                <span
+                    class="px-3 py-1 rounded-full bg-indigo-900/50 text-indigo-300 text-xs font-bold tracking-widest uppercase border border-indigo-700">Post-Launch
+                    Services</span>
+                <span class="h-px w-8 bg-indigo-600"></span>
+            </div>
+            <h1 class="font-poppins font-bold text-4xl text-white">
+                Support &amp; <span class="text-indigo-400">Maintenance</span>
+            </h1>
+        </div>
+        <div class="content-wrapper">
+            <!-- Left Column: Included -->
+            <div class="hypercare-card">
+                <div class="flex justify-between items-start">
+                    <div class="icon-badge">
+                        <i class="fas fa-life-ring"></i>
+                    </div>
+                    <div class="price-badge">
+                        <i class="fas fa-check-circle mr-2"></i> Free / Included
+                    </div>
+                </div>
+                <h2 class="card-title">15-Day Hypercare</h2>
+                <p class="text-blue-200/70 mb-8 text-sm leading-relaxed">
+                    Dedicated technical support immediately after the apps go live to ensure a smooth transition for
+                    your students.
+                </p>
+                <div class="feature-list">
+                    <div class="feature-row">
+                        <i class="fas fa-bug check-icon"></i>
+                        <p class="feature-text">
+                            <strong class="text-white block text-sm mb-1">Critical Bug Fixes</strong>
+                            Immediate resolution of any crashing bugs or critical UI issues reported by early users.
+                        </p>
+                    </div>
+                    <div class="feature-row">
+                        <i class="fas fa-server check-icon"></i>
+                        <p class="feature-text">
+                            <strong class="text-white block text-sm mb-1">Server Monitoring</strong>
+                            Real-time monitoring of API latency and database load during initial traffic spikes.
+                        </p>
+                    </div>
+                    <div class="feature-row">
+                        <i class="fas fa-shield-alt check-icon"></i>
+                        <p class="feature-text">
+                            <strong class="text-white block text-sm mb-1">Stability Assurance</strong>
+                            Ensuring payment gateway webhooks and OTP delivery systems are functioning 100%.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <!-- Right Column: Exclusions -->
+            <div class="exclusion-section">
+                <div class="exclusion-header">
+                    Operational Costs (Client Side)
+                </div>
+                <!-- Item 1 -->
+                <div class="cost-card">
+                    <div class="cost-icon icon-cloud">
+                        <i class="fab fa-aws"></i>
+                    </div>
+                    <div class="cost-details">
+                        <h3 class="cost-title">Cloud Infrastructure</h3>
+                        <p class="cost-desc">AWS / Google Cloud hosting fees based on usage.</p>
+                        <div class="cost-price">Est. ₹6k – ₹18k / month</div>
+                    </div>
+                </div>
+                <!-- Item 2 -->
+                <div class="cost-card">
+                    <div class="cost-icon icon-api">
+                        <i class="fas fa-plug"></i>
+                    </div>
+                    <div class="cost-details">
+                        <h3 class="cost-title">Third-Party Services</h3>
+                        <p class="cost-desc">Zoom/Agora (Live), SMS Gateway, &amp; Payment Fees.</p>
+                        <div class="cost-price">Pay-as-you-go</div>
+                    </div>
+                </div>
+                <!-- Item 3 -->
+                <div class="cost-card">
+                    <div class="cost-icon icon-store">
+                        <i class="fab fa-app-store"></i>
+                    </div>
+                    <div class="cost-details">
+                        <h3 class="cost-title">Developer Accounts</h3>
+                        <p class="cost-desc">One-time registration fees for Store publishing.</p>
+                        <div class="cost-price">$25 (Google) / $99 (Apple)</div>
+                    </div>
+                </div>
+                <div class="info-note">
+                    <i class="fas fa-info-circle mr-1"></i>
+                    We will assist in setting up all accounts, but billing will be direct to client.
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="navigation.js"></script>
+</body>
+
+</html>

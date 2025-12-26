@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Scope of Work - Admin Dashboard &amp; Backend</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" />
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+        }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            overflow: hidden;
+            background-color: #1e1b4b;
+            /* Indigo 950 */
+            color: white;
+            display: flex;
+            flex-direction: column;
+            padding: 50px 80px;
+        }
+
+        /* Background Blobs */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            z-index: 0;
+            opacity: 0.25;
+        }
+
+        .blob-1 {
+            width: 700px;
+            height: 700px;
+            background-color: #4338ca;
+            top: -300px;
+            right: -200px;
+        }
+
+        .blob-2 {
+            width: 500px;
+            height: 500px;
+            background-color: #7c3aed;
+            bottom: -200px;
+            left: -100px;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            height: 100%;
+            gap: 60px;
+        }
+
+        .left-col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding-top: 10px;
+        }
+
+        .right-col {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        /* Feature List Styling */
+        .feature-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 14px 18px;
+            border-radius: 12px;
+            transition: transform 0.2s ease;
+        }
+
+        .icon-wrapper {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 16px;
+            flex-shrink: 0;
+            font-size: 1.1rem;
+        }
+
+        /* Dashboard Visual */
+        .dashboard-window {
+            width: 580px;
+            height: 400px;
+            background-color: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transform: perspective(1000px) rotateY(-5deg) rotateX(2deg);
+        }
+
+        .window-header {
+            height: 36px;
+            background-color: #1e293b;
+            border-bottom: 1px solid #334155;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            gap: 6px;
+        }
+
+        .window-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .dashboard-body {
+            flex: 1;
+            display: flex;
+        }
+
+        .sidebar {
+            width: 60px;
+            background-color: #1e293b;
+            border-right: 1px solid #334155;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 20px;
+            gap: 20px;
+        }
+
+        .main-view {
+            flex: 1;
+            padding: 20px;
+            background-color: #0f172a;
+        }
+
+        .stat-card {
+            background-color: #1e293b;
+            border-radius: 8px;
+            padding: 12px;
+            border: 1px solid #334155;
+        }
+
+        /* Floating Badge */
+        .floating-badge {
+            position: absolute;
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 10px 16px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+            z-index: 30;
+            font-size: 0.85rem;
+        }
+    </style>
+    <link rel="prev" href="3-scope-of-work.html">
+    <link rel="next" href="5-infrastructure-Code.html">
+</head>
+
+<body>
+    <div class="slide-container">
+        <!-- Background Elements -->
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <!-- Header -->
+        <div class="relative z-10 mb-6">
+            <div class="flex items-center space-x-3 mb-2">
+                <span
+                    class="px-3 py-1 rounded-full bg-indigo-900/50 text-indigo-300 text-xs font-bold tracking-widest uppercase border border-indigo-800">Scope
+                    of Work</span>
+                <span class="h-px w-8 bg-indigo-700"></span>
+            </div>
+            <h1 class="font-poppins font-bold text-4xl text-white">
+                Admin Dashboard <span class="text-indigo-400 font-light">&amp; Backend</span>
+            </h1>
+        </div>
+        <div class="content-wrapper">
+            <!-- Left Column: Feature List -->
+            <div class="left-col">
+                <div class="feature-list">
+                    <!-- Feature 1 -->
+                    <div class="feature-item">
+                        <div class="icon-wrapper bg-blue-900 text-blue-300">
+                            <i class="fas fa-folder-open"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-white font-semibold font-poppins mb-1">Content Management</h3>
+                            <p class="text-gray-400 text-sm">Centralized hub to upload video lectures, PDF notes, and
+                                manage live class schedules effortlessly.</p>
+                        </div>
+                    </div>
+                    <!-- Feature 2 -->
+                    <div class="feature-item">
+                        <div class="icon-wrapper bg-indigo-900 text-indigo-300">
+                            <i class="fas fa-users-cog"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-white font-semibold font-poppins mb-1">User Management</h3>
+                            <p class="text-gray-400 text-sm">Control student access, track validity, manage
+                                subscriptions, and handle batch enrollments.</p>
+                        </div>
+                    </div>
+                    <!-- Feature 3 -->
+                    <div class="feature-item">
+                        <div class="icon-wrapper bg-purple-900 text-purple-300">
+                            <i class="fas fa-pen-to-square"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-white font-semibold font-poppins mb-1">Exam Creator Engine</h3>
+                            <p class="text-gray-400 text-sm">Robust tools to upload bulk MCQs, configure marking
+                                schemes, set timers, and define sections.</p>
+                        </div>
+                    </div>
+                    <!-- Feature 4 -->
+                    <div class="feature-item">
+                        <div class="icon-wrapper bg-pink-900 text-pink-300">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-white font-semibold font-poppins mb-1">Sales &amp; Analytics</h3>
+                            <p class="text-gray-400 text-sm">Real-time dashboard for revenue tracking, active user
+                                monitoring, and course performance insights.</p>
+                        </div>
+                    </div>
+                    <!-- Feature 5 -->
+                    <div class="feature-item">
+                        <div class="icon-wrapper bg-green-900 text-green-300">
+                            <i class="fas fa-shield-halved"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-white font-semibold font-poppins mb-1">Secure Backend</h3>
+                            <p class="text-gray-400 text-sm">DRM-like protection against screen recording, plus
+                                Razorpay/UPI integration and Push Notifications.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Right Column: Visual -->
+            <div class="right-col">
+                <!-- Dashboard Mockup -->
+                <div class="dashboard-window">
+                    <!-- Window Header -->
+                    <div class="window-header">
+                        <div class="window-dot bg-red-500"></div>
+                        <div class="window-dot bg-yellow-500"></div>
+                        <div class="window-dot bg-green-500"></div>
+                        <div class="flex-1 text-center text-xs text-gray-500 font-mono">admin.platform.com/dashboard
+                        </div>
+                    </div>
+                    <!-- Body -->
+                    <div class="dashboard-body">
+                        <!-- Sidebar -->
+                        <div class="sidebar">
+                            <i class="fas fa-layer-group text-blue-400 text-lg"></i>
+                            <i class="fas fa-video text-gray-500 text-lg hover:text-white"></i>
+                            <i class="fas fa-users text-gray-500 text-lg hover:text-white"></i>
+                            <i class="fas fa-file-alt text-gray-500 text-lg hover:text-white"></i>
+                            <i class="fas fa-cog text-gray-500 text-lg mt-auto mb-4 hover:text-white"></i>
+                        </div>
+                        <!-- Main View -->
+                        <div class="main-view">
+                            <!-- Header -->
+                            <div class="flex justify-between items-center mb-6">
+                                <div class="text-white font-semibold text-lg">Overview</div>
+                                <div class="flex items-center gap-3">
+                                    <div class="px-3 py-1 bg-blue-600 rounded text-xs text-white">New Course +</div>
+                                    <div class="w-8 h-8 rounded-full bg-gray-700 border border-gray-600"></div>
+                                </div>
+                            </div>
+                            <!-- Stats Row -->
+                            <div class="grid grid-cols-3 gap-4 mb-6">
+                                <div class="stat-card">
+                                    <div class="text-gray-400 text-xs mb-1">Total Revenue</div>
+                                    <div class="text-green-400 font-bold text-lg">₹ 12.5L</div>
+                                    <div class="text-xs text-green-600 mt-1">▲ 12% vs last mo</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="text-gray-400 text-xs mb-1">Active Students</div>
+                                    <div class="text-blue-400 font-bold text-lg">4,280</div>
+                                    <div class="text-xs text-blue-600 mt-1">▲ 85 new today</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="text-gray-400 text-xs mb-1">Exams Taken</div>
+                                    <div class="text-purple-400 font-bold text-lg">15.2K</div>
+                                    <div class="text-xs text-purple-600 mt-1">▲ 5% vs last wk</div>
+                                </div>
+                            </div>
+                            <!-- Chart Area Mockup -->
+                            <div class="stat-card h-40 relative flex items-end justify-between px-2 pb-2 gap-2 mb-4">
+                                <!-- Simulated Bars -->
+                                <div class="w-full bg-blue-500/20 rounded-t-sm h-1/3"></div>
+                                <div class="w-full bg-blue-500/30 rounded-t-sm h-2/3"></div>
+                                <div class="w-full bg-blue-500/40 rounded-t-sm h-1/2"></div>
+                                <div class="w-full bg-blue-500/60 rounded-t-sm h-3/4"></div>
+                                <div class="w-full bg-blue-500/80 rounded-t-sm h-4/5"></div>
+                                <div class="w-full bg-blue-500 rounded-t-sm h-full"></div>
+                                <!-- Overlay Text -->
+                                <div class="absolute top-2 left-3 text-xs text-gray-400">User Growth (Last 6 Months)
+                                </div>
+                            </div>
+                            <!-- Recent List -->
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between text-xs text-gray-400 px-2">
+                                    <span>Recent Transactions</span>
+                                    <span>View All</span>
+                                </div>
+                                <div class="bg-gray-800/50 p-2 rounded flex justify-between items-center text-xs">
+                                    <span class="text-gray-300">Rahul K. - Batch A</span>
+                                    <span class="text-green-400">+ ₹4999</span>
+                                </div>
+                                <div class="bg-gray-800/50 p-2 rounded flex justify-between items-center text-xs">
+                                    <span class="text-gray-300">Sneha P. - Mock Test</span>
+                                    <span class="text-green-400">+ ₹499</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Floating Badge 1 -->
+                <div class="floating-badge" style="bottom: 15%; right: -20px;">
+                    <div class="w-8 h-8 bg-blue-500/20 rounded-full flex items-center justify-center text-blue-400">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-400 uppercase font-bold">Integrated</p>
+                        <p class="text-white font-semibold">Razorpay / UPI</p>
+                    </div>
+                </div>
+                <!-- Floating Badge 2 -->
+                <div class="floating-badge" style="top: 25%; left: -30px;">
+                    <div class="w-8 h-8 bg-yellow-500/20 rounded-full flex items-center justify-center text-yellow-500">
+                        <i class="fab fa-aws"></i>
+                    </div>
+                    <p class="text-white font-semibold pl-1">AWS Powered</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="navigation.js"></script>
+</body>
+
+</html>

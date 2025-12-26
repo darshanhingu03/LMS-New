@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Payment Schedule</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" />
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+        }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            overflow: hidden;
+            background-color: #1e1b4b;
+            /* Indigo 950 */
+            color: white;
+            display: flex;
+            flex-direction: column;
+            padding: 50px 80px;
+        }
+
+        /* Background Blobs */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+            opacity: 0.25;
+        }
+
+        .blob-1 {
+            width: 600px;
+            height: 600px;
+            background-color: #4338ca;
+            top: -200px;
+            right: -200px;
+        }
+
+        .blob-2 {
+            width: 500px;
+            height: 500px;
+            background-color: #059669;
+            bottom: -200px;
+            left: -100px;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+            flex: 1;
+            display: flex;
+            gap: 60px;
+            margin-top: 20px;
+        }
+
+        /* Left Column: Context */
+        .left-panel {
+            flex: 0.35;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .summary-card {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 30px;
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .summary-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: #3b82f6;
+        }
+
+        /* Right Column: Milestones */
+        .right-panel {
+            flex: 0.65;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .timeline-container {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            position: relative;
+        }
+
+        /* Connecting Line */
+        .timeline-line {
+            position: absolute;
+            left: 24px;
+            /* Center of the 48px circles */
+            top: 24px;
+            bottom: 24px;
+            width: 2px;
+            background-color: #334155;
+            z-index: 0;
+            border-radius: 1px;
+        }
+
+        .milestone-card {
+            display: flex;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 16px 24px 16px 16px;
+            position: relative;
+            z-index: 1;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .milestone-card:hover {
+            background: rgba(30, 41, 59, 0.8);
+            transform: translateX(5px);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .percentage-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+            margin-right: 20px;
+            background-color: #0f172a;
+            border: 3px solid #334155;
+            box-shadow: 0 0 0 4px rgba(15, 23, 42, 1);
+            /* fake outline for spacing */
+            color: #cbd5e1;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .content-area {
+            flex: 1;
+        }
+
+        .amount-area {
+            text-align: right;
+            margin-left: 20px;
+            flex-shrink: 0;
+            width: 140px;
+        }
+
+        /* Status Colors */
+        .status-kickoff .percentage-circle {
+            border-color: #3b82f6;
+            color: #60a5fa;
+        }
+
+        /* Blue */
+        .status-mid .percentage-circle {
+            border-color: #8b5cf6;
+            color: #a78bfa;
+        }
+
+        /* Purple */
+        .status-final .percentage-circle {
+            border-color: #10b981;
+            color: #34d399;
+        }
+
+        /* Green */
+
+        .milestone-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            color: white;
+            margin-bottom: 4px;
+        }
+
+        .milestone-desc {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+        }
+
+        .milestone-desc i {
+            margin-right: 8px;
+            font-size: 0.75rem;
+            opacity: 0.7;
+        }
+
+        .amount-text {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: white;
+        }
+
+        .tag-pill {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-left: 8px;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+    </style>
+    <link rel="prev" href="7-Commercial-Proposal.html">
+    <link rel="next" href="9-Post-Launch-Services.html">
+</head>
+
+<body>
+    <div class="slide-container">
+        <!-- Background Elements -->
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <!-- Header -->
+        <div class="relative z-10">
+            <div class="flex items-center space-x-3 mb-2">
+                <span
+                    class="px-3 py-1 rounded-full bg-blue-900/50 text-blue-300 text-xs font-bold tracking-widest uppercase border border-blue-800">Milestone-Based</span>
+                <span class="h-px w-8 bg-blue-700"></span>
+            </div>
+            <h1 class="font-poppins font-bold text-4xl text-white">
+                Payment <span class="text-blue-400">Schedule</span>
+            </h1>
+        </div>
+        <div class="content-wrapper">
+            <!-- Left Panel: Summary -->
+            <div class="left-panel">
+                <div class="mb-6">
+                    <p class="text-gray-300 text-lg leading-relaxed">
+                        Our payment structure is linked to tangible deliverables, ensuring transparency and trust
+                        throughout the development lifecycle.
+                    </p>
+                </div>
+                <div class="summary-card">
+                    <div class="flex items-center mb-4 text-blue-400">
+                        <i class="fas fa-wallet text-2xl mr-3"></i>
+                        <span class="text-sm font-semibold uppercase tracking-wider">Total Project Value</span>
+                    </div>
+                    <div class="text-5xl font-bold font-poppins text-white mb-2">₹ 6.84<span
+                            class="text-2xl text-gray-400 font-light">L</span></div>
+                    <div class="h-px bg-gray-700 w-full my-4"></div>
+                    <div class="flex justify-between text-sm text-gray-400">
+                        <span>Duration</span>
+                        <span class="text-white font-medium">16 Weeks</span>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-400 mt-2">
+                        <span>Milestones</span>
+                        <span class="text-white font-medium">5 Stages</span>
+                    </div>
+                </div>
+                <div
+                    class="mt-auto flex items-center gap-3 text-xs text-gray-500 bg-black/20 p-3 rounded-lg border border-white/5">
+                    <i class="fas fa-info-circle"></i>
+                    <p>All payments to be made via Bank Transfer / UPI within 7 days of milestone approval.</p>
+                </div>
+            </div>
+            <!-- Right Panel: Timeline -->
+            <div class="right-panel">
+                <div class="timeline-container">
+                    <div class="timeline-line"></div>
+                    <!-- Milestone 1: Kickoff -->
+                    <div class="milestone-card status-kickoff">
+                        <div class="percentage-circle">20%</div>
+                        <div class="content-area">
+                            <div class="flex items-center">
+                                <h3 class="milestone-title">Kick-off &amp; Advance</h3>
+                                <span class="tag-pill text-blue-300 bg-blue-900/40">Start</span>
+                            </div>
+                            <p class="milestone-desc">
+                                <i class="fas fa-paint-brush"></i>
+                                Start UI/UX Design &amp; Server Setup
+                            </p>
+                        </div>
+                        <div class="amount-area">
+                            <div class="amount-text">₹ 1,36,800</div>
+                        </div>
+                    </div>
+                    <!-- Milestone 2 -->
+                    <div class="milestone-card status-mid">
+                        <div class="percentage-circle">25%</div>
+                        <div class="content-area">
+                            <h3 class="milestone-title">Milestone 01</h3>
+                            <p class="milestone-desc">
+                                <i class="fas fa-database"></i>
+                                Backend API &amp; Admin Basic Setup
+                            </p>
+                        </div>
+                        <div class="amount-area">
+                            <div class="amount-text">₹ 1,71,000</div>
+                        </div>
+                    </div>
+                    <!-- Milestone 3 -->
+                    <div class="milestone-card status-mid">
+                        <div class="percentage-circle">25%</div>
+                        <div class="content-area">
+                            <h3 class="milestone-title">Milestone 02</h3>
+                            <p class="milestone-desc">
+                                <i class="fas fa-mobile-alt"></i>
+                                Mobile App Beta (Video Player + Login)
+                            </p>
+                        </div>
+                        <div class="amount-area">
+                            <div class="amount-text">₹ 1,71,000</div>
+                        </div>
+                    </div>
+                    <!-- Milestone 4 -->
+                    <div class="milestone-card status-mid">
+                        <div class="percentage-circle">20%</div>
+                        <div class="content-area">
+                            <h3 class="milestone-title">Milestone 03</h3>
+                            <p class="milestone-desc">
+                                <i class="fas fa-laptop-code"></i>
+                                Exam Engine &amp; Live Class Integration
+                            </p>
+                        </div>
+                        <div class="amount-area">
+                            <div class="amount-text">₹ 1,36,800</div>
+                        </div>
+                    </div>
+                    <!-- Milestone 5: Closure -->
+                    <div class="milestone-card status-final">
+                        <div class="percentage-circle">10%</div>
+                        <div class="content-area">
+                            <div class="flex items-center">
+                                <h3 class="milestone-title">Project Closure</h3>
+                                <span class="tag-pill text-green-300 bg-green-900/40">Launch</span>
+                            </div>
+                            <p class="milestone-desc">
+                                <i class="fab fa-app-store-ios"></i>
+                                App Store Submission &amp; Handover
+                            </p>
+                        </div>
+                        <div class="amount-area">
+                            <div class="amount-text text-green-400">₹ 68,400</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="navigation.js"></script>
+</body>
+
+</html>

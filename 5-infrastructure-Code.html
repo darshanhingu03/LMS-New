@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Technology Stack</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" />
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+        }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            overflow: hidden;
+            background-color: #1e1b4b;
+            /* Indigo 950 */
+            color: white;
+            display: flex;
+            flex-direction: column;
+            padding: 50px 80px;
+        }
+
+        /* Background Blobs */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+            opacity: 0.25;
+        }
+
+        .blob-1 {
+            width: 600px;
+            height: 600px;
+            background-color: #4338ca;
+            top: -200px;
+            right: -100px;
+        }
+
+        .blob-2 {
+            width: 500px;
+            height: 500px;
+            background-color: #0ea5e9;
+            bottom: -200px;
+            left: -100px;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Tech Grid Layout */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 24px;
+            height: 100%;
+            padding-top: 20px;
+        }
+
+        .tech-column {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .tech-card {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 24px;
+            position: relative;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .tech-card:hover {
+            background: rgba(30, 41, 59, 0.8);
+            border-color: rgba(96, 165, 250, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .icon-box {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            margin-right: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+        }
+
+        .tech-list {
+            margin-top: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .tech-item {
+            display: flex;
+            align-items: center;
+            background-color: rgba(15, 23, 42, 0.6);
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .tech-item i {
+            width: 24px;
+            text-align: center;
+            margin-right: 12px;
+            font-size: 1.1rem;
+        }
+
+        .code-font {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: #e2e8f0;
+        }
+
+        /* Specific Colors */
+        .mobile-theme .icon-box {
+            background-color: #1e3a8a;
+            color: #60a5fa;
+            border: 1px solid #3b82f6;
+        }
+
+        .backend-theme .icon-box {
+            background-color: #14532d;
+            color: #4ade80;
+            border: 1px solid #22c55e;
+        }
+
+        .db-theme .icon-box {
+            background-color: #4c1d95;
+            color: #c084fc;
+            border: 1px solid #a855f7;
+        }
+
+        .infra-theme .icon-box {
+            background-color: #7c2d12;
+            color: #fb923c;
+            border: 1px solid #f97316;
+        }
+
+        .integration-theme .icon-box {
+            background-color: #831843;
+            color: #f472b6;
+            border: 1px solid #ec4899;
+        }
+
+        /* Connectors */
+        .connector-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #475569;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .accent-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+        }
+    </style>
+    <link rel="prev" href="4-scope-of-work.html">
+    <link rel="next" href="6-Execution-Plan.html">
+</head>
+
+<body>
+    <div class="slide-container">
+        <!-- Background Elements -->
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <!-- Header -->
+        <div class="relative z-10 mb-2">
+            <div class="flex items-center space-x-3 mb-2">
+                <span
+                    class="px-3 py-1 rounded-full bg-indigo-900/50 text-indigo-200 text-xs font-bold tracking-widest uppercase border border-indigo-700">Infrastructure
+                    &amp; Code</span>
+                <span class="h-px w-8 bg-indigo-600"></span>
+            </div>
+            <h1 class="font-poppins font-bold text-4xl text-white">
+                Technology <span class="text-indigo-400">Stack</span>
+            </h1>
+        </div>
+        <div class="content-wrapper">
+            <div class="tech-grid">
+                <!-- Column 1: Mobile App -->
+                <div class="tech-column">
+                    <div class="tech-card mobile-theme h-full">
+                        <div class="accent-bar bg-blue-500"></div>
+                        <div class="card-header">
+                            <div class="icon-box">
+                                <i class="fas fa-mobile-screen-button"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-xl text-white font-poppins">Mobile App</h3>
+                                <p class="text-xs text-gray-400 uppercase tracking-wider mt-1">Frontend Layer</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-300 mb-6 leading-relaxed">
+                            Cross-platform development ensuring native performance on both ecosystems with a single
+                            codebase.
+                        </p>
+                        <div class="tech-list">
+                            <div class="tech-item">
+                                <i class="fab fa-react text-blue-400"></i>
+                                <div>
+                                    <div class="code-font">React Native</div>
+                                    <div class="text-[10px] text-gray-500">Core Framework</div>
+                                </div>
+                            </div>
+                            <div class="tech-item">
+                                <i class="fab fa-android text-green-400"></i>
+                                <div>
+                                    <div class="code-font">Android / iOS</div>
+                                    <div class="text-[10px] text-gray-500">Target Platforms</div>
+                                </div>
+                            </div>
+                            <div class="tech-item">
+                                <i class="fas fa-paint-brush text-pink-400"></i>
+                                <div>
+                                    <div class="code-font">Tailwind / NativeBase</div>
+                                    <div class="text-[10px] text-gray-500">UI System</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Column 2: Backend & Database -->
+                <div class="tech-column">
+                    <!-- Backend Card -->
+                    <div class="tech-card backend-theme flex-1">
+                        <div class="accent-bar bg-green-500"></div>
+                        <div class="card-header">
+                            <div class="icon-box">
+                                <i class="fas fa-server"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg text-white font-poppins">Backend API</h3>
+                                <p class="text-xs text-gray-400 uppercase tracking-wider mt-1">Logic Layer</p>
+                            </div>
+                        </div>
+                        <div class="tech-list">
+                            <div class="tech-item">
+                                <i class="fab fa-node text-green-500"></i>
+                                <div class="code-font">Node.js Runtime</div>
+                            </div>
+                            <div class="tech-item">
+                                <i class="fas fa-layer-group text-gray-400"></i>
+                                <div class="code-font">Express / NestJS</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Database Card -->
+                    <div class="tech-card db-theme flex-1">
+                        <div class="accent-bar bg-purple-500"></div>
+                        <div class="card-header">
+                            <div class="icon-box">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg text-white font-poppins">Data &amp; Storage</h3>
+                                <p class="text-xs text-gray-400 uppercase tracking-wider mt-1">Persistence Layer</p>
+                            </div>
+                        </div>
+                        <div class="tech-list">
+                            <div class="tech-item">
+                                <i class="fas fa-table text-blue-300"></i>
+                                <div class="flex justify-between w-full">
+                                    <span class="code-font">PostgreSQL</span>
+                                    <span class="text-[10px] text-gray-500 self-center">Primary DB</span>
+                                </div>
+                            </div>
+                            <div class="tech-item">
+                                <i class="fas fa-bolt text-yellow-400"></i>
+                                <div class="flex justify-between w-full">
+                                    <span class="code-font">Redis</span>
+                                    <span class="text-[10px] text-gray-500 self-center">Caching</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Column 3: Infra & Integrations -->
+                <div class="tech-column">
+                    <!-- Infra Card -->
+                    <div class="tech-card infra-theme flex-1">
+                        <div class="accent-bar bg-orange-500"></div>
+                        <div class="card-header">
+                            <div class="icon-box">
+                                <i class="fas fa-cloud"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg text-white font-poppins">Cloud Infra</h3>
+                                <p class="text-xs text-gray-400 uppercase tracking-wider mt-1">AWS Ecosystem</p>
+                            </div>
+                        </div>
+                        <div class="tech-list">
+                            <div class="tech-item">
+                                <i class="fab fa-aws text-orange-400"></i>
+                                <div class="code-font">EC2 (Compute)</div>
+                            </div>
+                            <div class="tech-item">
+                                <i class="fas fa-box-open text-orange-300"></i>
+                                <div class="code-font">S3 (Video Storage)</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Integrations Card -->
+                    <div class="tech-card integration-theme flex-1">
+                        <div class="accent-bar bg-pink-500"></div>
+                        <div class="card-header">
+                            <div class="icon-box">
+                                <i class="fas fa-plug"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg text-white font-poppins">Integrations</h3>
+                                <p class="text-xs text-gray-400 uppercase tracking-wider mt-1">Third Party</p>
+                            </div>
+                        </div>
+                        <div class="tech-list">
+                            <div class="tech-item">
+                                <i class="fas fa-video text-blue-400"></i>
+                                <div class="code-font">Zoom / Agora SDK</div>
+                            </div>
+                            <div class="tech-item">
+                                <i class="fas fa-bell text-yellow-400"></i>
+                                <div class="code-font">Firebase (FCM)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="navigation.js"></script>
+</body>
+
+</html>

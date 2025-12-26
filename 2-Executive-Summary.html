@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Executive Summary</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" />
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+        }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            overflow: hidden;
+            background-color: #1e1b4b;
+            /* Indigo 950 */
+            color: white;
+            display: flex;
+        }
+
+        /* Sidebar for Title */
+        .sidebar {
+            width: 340px;
+            background-color: #111827;
+            /* Gray 900 */
+            height: 100%;
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            z-index: 10;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 50px 60px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Decorative blobs */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+            opacity: 0.3;
+        }
+
+        .blob-1 {
+            width: 500px;
+            height: 500px;
+            background-color: #4338ca;
+            top: -150px;
+            right: -100px;
+        }
+
+        .blob-2 {
+            width: 400px;
+            height: 400px;
+            background-color: #2563eb;
+            bottom: -100px;
+            right: 20%;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .icon-box {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 18px;
+            flex-shrink: 0;
+        }
+    </style>
+    <link rel="prev" href="index.html">
+    <link rel="next" href="3-scope-of-work.html">
+</head>
+
+<body>
+    <div class="slide-container">
+        <!-- Background Elements -->
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <!-- Left Sidebar -->
+        <div class="sidebar">
+            <div class="mb-auto">
+                <span class="text-blue-400 text-xs font-bold tracking-widest uppercase mb-4 block">Section 01</span>
+                <h1 class="font-poppins font-bold text-4xl leading-tight mb-6">
+                    Executive<br /><span class="text-blue-500">Summary</span>
+                </h1>
+                <div class="w-16 h-1.5 bg-blue-600 rounded mb-8"></div>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Our proposed solution bridges the gap between traditional coaching and modern digital learning,
+                    offering a comprehensive ecosystem for student success.
+                </p>
+            </div>
+            <div class="mt-8 pt-8 border-t border-gray-800">
+                <div class="flex items-center text-gray-500 text-xs uppercase tracking-wide">
+                    <i class="fas fa-file-contract mr-2"></i>
+                    <span>Proposal Overview</span>
+                </div>
+            </div>
+        </div>
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Intro Paragraph -->
+            <div class="mb-8">
+                <p class="text-xl font-light leading-relaxed text-gray-100">
+                    We propose to build a <span class="font-semibold text-blue-300">scalable, secure, and user-friendly
+                        EdTech Application</span> tailored for competitive exam preparation. This solution combines a
+                    robust LMS backend with a modern mobile interface.
+                </p>
+            </div>
+            <!-- Features Grid -->
+            <div class="grid grid-cols-2 gap-x-8 gap-y-5 h-full">
+                <!-- Card 1 -->
+                <div class="feature-card">
+                    <div class="icon-box bg-blue-900 text-blue-300">
+                        <i class="fas fa-mobile-screen text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg mb-1 text-white font-poppins">Cross-Platform App</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed">Native-like experience on Android &amp; iOS
+                            with secure authentication and multilingual support.</p>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="feature-card">
+                    <div class="icon-box bg-indigo-900 text-indigo-300">
+                        <i class="fas fa-chalkboard-user text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg mb-1 text-white font-poppins">Advanced Learning</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed">Live streaming integration, recorded lectures
+                            with resume playback, and offline downloads.</p>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="feature-card">
+                    <div class="icon-box bg-purple-900 text-purple-300">
+                        <i class="fas fa-chart-pie text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg mb-1 text-white font-poppins">Real-Time Analytics</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed">Instant exam results tracking, performance
+                            metrics, and detailed question analysis.</p>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="feature-card">
+                    <div class="icon-box bg-green-900 text-green-300">
+                        <i class="fas fa-sliders text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg mb-1 text-white font-poppins">Admin Control</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed">Comprehensive web dashboard for content
+                            management, users, and sales monitoring.</p>
+                    </div>
+                </div>
+                <!-- Card 5 -->
+                <div class="feature-card">
+                    <div class="icon-box bg-red-900 text-red-300">
+                        <i class="fas fa-shield-halved text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg mb-1 text-white font-poppins">Security &amp; Payments</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed">DRM protection against piracy and seamless
+                            Razorpay/UPI payment integration.</p>
+                    </div>
+                </div>
+                <!-- Card 6 -->
+                <div class="feature-card">
+                    <div class="icon-box bg-yellow-900 text-yellow-300">
+                        <i class="fas fa-pen-to-square text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg mb-1 text-white font-poppins">Test Series Engine</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed">NTA-style mock tests with timer-based logic and
+                            auto-submission capabilities.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="navigation.js"></script>
+</body>
+
+</html>
